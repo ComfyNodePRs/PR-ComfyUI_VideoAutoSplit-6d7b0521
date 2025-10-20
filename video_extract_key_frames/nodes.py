@@ -1,5 +1,7 @@
 # nodes.py
 # 主要是各个节点的定义和业务逻辑
+from datetime import datetime
+
 import folder_paths
 
 from .service import (
@@ -61,6 +63,7 @@ class ExtractKeyFrames:
                 - 关键帧索引组成的整数列表。
         """
         # 调用service层的关键帧提取逻辑
+        start=datetime.now()
         keyframe_indices = extract_keyframes(
             image, threshold, merge_inter_frames, max_frames, similarity_method
         )
@@ -68,7 +71,7 @@ class ExtractKeyFrames:
         # 生成返回结果
         keyframe_images = image[keyframe_indices]
         indexes_string = ','.join(map(str, keyframe_indices))
-
+        print(f"用时{datetime.now()-start}")
         return (keyframe_images, indexes_string, keyframe_indices)
 
 
@@ -96,11 +99,6 @@ class ExtractKeyFramesAndSplit:
             "optional": {
                 "audio": ("AUDIO",),
             },
-            "hidden": {
-                "prompt": "PROMPT",
-                "extra_pnginfo": "EXTRA_PNGINFO",
-                "unique_id": "UNIQUE_ID"
-            },
         }
 
     RETURN_TYPES = ("IMAGE", "STRING", "INT", "STRING")
@@ -111,8 +109,7 @@ class ExtractKeyFramesAndSplit:
 
     def execute(self, image, threshold, merge_inter_frames, max_frames,
                 similarity_method, frame_rate, filename_prefix, format,
-                save_segments=True, video_quality=23, audio=None,
-                prompt=None, extra_pnginfo=None):
+                save_segments=True, video_quality=23, audio=None,):
         """
         执行关键帧提取和视频切割
 
