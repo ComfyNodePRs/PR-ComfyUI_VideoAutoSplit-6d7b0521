@@ -2,7 +2,7 @@
 # 主要是各个节点的定义和业务逻辑
 import folder_paths
 
-from video_extract_key_frames.service import (
+from .service import (
     extract_keyframes,
     split_and_save_video_segments
 )

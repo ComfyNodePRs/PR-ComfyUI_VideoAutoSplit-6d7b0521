@@ -1,4 +1,4 @@
-from video_extract_key_frames.nodes import ExtractKeyFrames, ExtractKeyFramesAndSplit
+from .video_extract_key_frames.nodes import ExtractKeyFrames, ExtractKeyFramesAndSplit
 
 # A dictionary that contains all nodes you want to export with their names
 # NOTE: names should be globally unique
